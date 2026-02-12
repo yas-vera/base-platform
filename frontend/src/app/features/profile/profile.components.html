@@ -1,0 +1,86 @@
+<div class="container-main-profile">
+  <form [formGroup]="form" (ngSubmit)="saveProfile()">
+    <div>
+      <h2 class="title-profile">{{ "PROFILE.PROFILE_INFORMATION" | translate }}</h2>
+    </div>
+
+    <app-custom-input
+      [label]="'PROFILE.USER_NAME' | translate"
+      formControlName="name"
+      type="text"
+      [error]="nameErrorMessage"
+      [showErrors]="showNameErrors"
+    ></app-custom-input>
+
+    <app-custom-input
+      [label]="'PROFILE.EMAIL' | translate"
+      formControlName="email"
+      type="text"
+      [error]="emailErrorMessage"
+      [showErrors]="showEmailErrors"
+    ></app-custom-input>
+
+    <div>
+      <button
+        matButton="filled" 
+        class="btn-add"
+        type="submit"
+        [disabled]="form.invalid || isLoading || isSaving"
+      >
+        <span *ngIf="!isSaving">{{ "CRUD.SAVE" | translate }}</span>
+      </button>
+    </div>
+  </form>
+
+  <div class="container-form-password" [class.animate-password]="isPasswordUpdate">
+    <form [formGroup]="formPass" (ngSubmit)="savePass()">
+      <div>
+        <h2 class="title-profile">{{ "PROFILE.UPDATE_PASSWORD" | translate }}</h2>
+      </div>
+
+      <app-custom-input
+        [label]="'PROFILE.CURRENT_PASSWORD' | translate"
+        formControlName="password"
+        type="password"
+        [showTogglePassword]="true"
+        [error]="currentPasswordErrorMessage"
+        [showErrors]="showCurrentPasswordErrors"
+        [disabled]="isPasswordSaving"
+      ></app-custom-input>
+
+      <app-custom-input
+        [label]="'PROFILE.NEW_PASSWORD' | translate"
+        formControlName="passwordNew"
+        type="password"
+        [showTogglePassword]="true"
+        [error]="newPasswordErrorMessage"
+        [showErrors]="showNewPasswordErrors"
+        [disabled]="isPasswordSaving"
+      ></app-custom-input>
+
+      <app-custom-input
+        [label]="'PROFILE.CONFIRM_NEW_PASSWORD' | translate"
+        formControlName="confirmPassword"
+        type="password"
+        [showTogglePassword]="true"
+        [error]="confirmPasswordErrorMessage"
+        [showErrors]="showConfirmPasswordErrors"
+        [disabled]="isPasswordSaving"
+      ></app-custom-input>
+
+      <div>
+        <button
+          matButton="filled" 
+          class="btn-add"
+          type="submit"
+          [disabled]="formPass.invalid || isLoading || isPasswordSaving"
+        >
+          <span *ngIf="!isPasswordSaving">{{ "CRUD.SAVE" | translate }}</span>
+        </button>
+      </div> 
+       <p *ngIf="isPasswordUpdate" class="password-warning"> 
+          {{ "PROFILE.MUST_CHANGE_DEFAULT_PASSWORD" | translate }}
+        </p>
+    </form>
+  </div>
+</div>

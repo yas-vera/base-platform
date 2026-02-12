@@ -1,0 +1,35 @@
+mat-dialog-content {
+  max-height: 60vh;
+  overflow-y: auto;
+  padding: 20px;
+}
+
+.terms-text-container {
+  max-height: 50vh;
+  overflow-y: auto;
+  padding-right: 15px;
+  margin-left: 20px;
+}
+
+.terms-form-checkbox {
+    // Estilos para el contenedor del checkbox si los necesitas
+    display: flex;
+    flex-direction: column;
+    margin-top: auto; // Empuja el checkbox y los botones hacia la parte inferior
+    margin-left: 27px;
+  }
+
+  .consent-checkbox {
+    margin-bottom: 5px;
+  }
+
+  .error-message {
+    color: red;
+    font-size: 15px;
+    margin-top: 5px;
+    margin-left: 15px;
+  }
+
+  .font-weight-bold {
+    font-weight: bold;
+  }

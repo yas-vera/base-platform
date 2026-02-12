@@ -1,0 +1,181 @@
+<mat-sidenav-container class="main-container">
+  <mat-sidenav
+    #sidenav
+    [mode]="isSmallScreen ? 'over' : 'side'"
+    [opened]="!isSmallScreen"
+    class="sidenav"
+  >
+    <div class="sidenav-content">
+      <div class="sidenav-top">
+        <div class="container-profile-menu">
+          <img
+            src="assets/images/logo-avianti.png"
+            alt="AVANTI"
+            class="menu-logo"
+          />
+        </div>
+
+        <mat-nav-list>
+
+          @if (canViewWorkspaces()) {
+          <a
+            mat-list-item
+            class="sidebar-item"
+            routerLink="/workspaces"
+            routerLinkActive="active"
+            (click)="closeSidenavOnMobile()"
+          >
+            <span class="sidevar-container-header">
+              <mat-icon matListIcon>workspaces</mat-icon>
+              {{ "ADMIN.WORKSPACES" | translate }}
+            </span>
+          </a>
+          }
+
+          <a
+            mat-list-item
+            routerLink="/dashboard"
+            routerLinkActive="active"
+            class="sidebar-item"
+            (click)="closeSidenavOnMobile()"
+          >
+            <span class="sidevar-container-header">
+              <mat-icon matListIcon>speed</mat-icon>
+              {{ "ADMIN.DASHBOARD" | translate }}
+            </span>
+          </a>
+
+          @if (canViewUsers()) {
+          <a
+            mat-list-item
+            class="sidebar-item"
+            routerLink="/users"
+            routerLinkActive="active"
+            (click)="closeSidenavOnMobile()"
+          >
+            <span class="sidevar-container-header">
+              <mat-icon matListIcon>group</mat-icon>
+              {{ "ADMIN.USERS" | translate }}
+            </span>
+          </a>
+          } @if (canViewRoles()) {
+          <a
+            mat-list-item
+            class="sidebar-item"
+            routerLink="/roles"
+            routerLinkActive="active"
+            (click)="closeSidenavOnMobile()"
+          >
+            <span class="sidevar-container-header">
+              <mat-icon matListIcon>admin_panel_settings</mat-icon>
+              {{ "ADMIN.ROLES" | translate }}
+            </span>
+          </a>
+          } @if (canViewPermissions()) {
+          <a
+            mat-list-item
+            class="sidebar-item"
+            routerLink="/permissions"
+            routerLinkActive="active"
+            (click)="closeSidenavOnMobile()"
+          >
+            <span class="sidevar-container-header">
+              <mat-icon matListIcon>key</mat-icon>
+              {{ "ADMIN.PERMISSIONS" | translate }}
+            </span>
+          </a>
+          }
+        </mat-nav-list>
+      </div>
+
+      <div class="sidenav-bottom">
+        <mat-nav-list>
+          <a
+            mat-list-item
+            class="sidebar-item"
+            routerLink="/profile"
+            routerLinkActive="active"
+            (click)="closeSidenavOnMobile()"
+          >
+            <span class="sidevar-container-header">
+              <mat-icon matListIcon>account_circle</mat-icon>
+              {{ "ADMIN.PROFILE" | translate }}
+            </span>
+          </a>
+
+          <a mat-list-item class="sidebar-item" (click)="logout()">
+            <span class="sidevar-container-header">
+              <mat-icon matListIcon>logout</mat-icon>
+              {{ "ADMIN.LOGOUT" | translate }}
+            </span>
+          </a>
+
+          <div class="container-profile-movil">
+            <div class="language-selector">
+              <select
+                style="float: right"
+                title="languages"
+                (change)="changeLanguage($event)"
+                [ngModel]="getCurrentLanguage()"
+              >
+                <option value="en">En</option>
+                <option value="es">Es</option>
+                <option value="it">It</option>
+              </select>
+            </div>
+          </div>
+        </mat-nav-list>
+      </div>
+    </div>
+  </mat-sidenav>
+
+  <mat-sidenav-content class="main-content" style="background-color: #f4f6f9">
+    <mat-toolbar class="container-tab-profile">
+      <button mat-icon-button (click)="sidenav.toggle()">
+        <mat-icon>menu</mat-icon>
+      </button>
+      <span class="toolbar-text">{{ "ADMIN.ADMIN_PANEL" | translate }}</span>
+      <span class="spacer"></span>
+
+      <div class="container-profile">
+        <div class="language-selector">
+          <select
+            title="languajes"
+            (change)="changeLanguage($event)"
+            [ngModel]="getCurrentLanguage()"
+          >
+            <option value="en">En</option>
+            <option value="es">Es</option>
+            <option value="it">It</option>
+          </select>
+        </div>
+        <div class="icon-profile">
+          <a routerLink="/profile">
+            <div class="container-perfil">
+              <mat-icon>person</mat-icon>
+            </div>
+          </a>
+        </div>
+      </div>
+    </mat-toolbar>
+
+    <div class="content">
+      <router-outlet></router-outlet>
+    </div>
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div class="footer-left">
+          <span class="footer-text">
+            © Lorem ipsum, dolor sit amet consectetur adipisicing elit.
+          </span>
+          <span class="footer-version">v{{ version }}</span>
+        </div>
+        <div class="footer-right">
+          <span class="footer-version">v</span>
+          <span class="footer-separator">•</span>
+          
+        </div>
+      </div>
+    </footer>
+  </mat-sidenav-content>
+</mat-sidenav-container>

@@ -1,0 +1,16 @@
+<h2 mat-dialog-title>{{ "CRUD.PERMISSIONS" | translate }}</h2>
+
+<mat-dialog-content>
+  <mat-chip-listbox
+    aria-label="Lista de Permisos"
+    class="permission-chips-container"
+  >
+    <mat-chip *ngFor="let permission of data.permissions">
+      {{ permission }}
+    </mat-chip>
+  </mat-chip-listbox>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close color="primary">Cerrar</button>
+</mat-dialog-actions>

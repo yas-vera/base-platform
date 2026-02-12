@@ -1,0 +1,251 @@
+/* You can add global styles to this file, and also import other style files */
+@use "@angular/material" as mat;
+
+html,
+body {
+  height: 100%;
+}
+
+:root {
+  color-scheme: light !important;
+}
+
+html {
+  color-scheme: light !important;
+}
+
+.d-flex {
+  display: flex;
+}
+
+
+body {
+  color-scheme: light !important;
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  background-color: white !important; /* Asegura que el fondo del body sea claro */
+  color: black !important; /* Asegura el color del texto por defecto */
+}
+
+.mat-mdc-dialog-panel.custom-dialog-container {
+  border-radius: 0rem !important;
+}
+
+.mat-mdc-dialog-surface {
+  border-radius: 0.4rem !important;
+}
+
+/* Estilos personalizados para SnackBars */
+.mat-mdc-snack-bar-container {
+  &.success-snackbar {
+    --mdc-snackbar-container-color: #4caf50;
+    --mdc-snackbar-supporting-text-color: white;
+    --mat-mdc-snack-bar-button-color: white;
+
+    .mdc-snackbar__surface {
+      background-color: #4caf50 !important;
+    }
+  }
+
+  &.error-snackbar {
+    --mdc-snackbar-container-color: #f44336;
+    --mdc-snackbar-supporting-text-color: white;
+    --mat-mdc-snack-bar-button-color: white;
+
+    .mdc-snackbar__surface {
+      background-color: #f44336 !important;
+    }
+  }
+}
+
+/* Asegura que el diálogo no exceda el ancho visible */
+.cdk-overlay-pane.mat-mdc-dialog-panel.custom-dialog-container {
+  --mat-dialog-container-max-width: 700px !important; /* Ancho máximo personalizado */
+  --mat-dialog-container-min-width: 300px !important; /* Ancho mínimo opcional */
+  width: 700px !important; /* Fuerza el ancho (para versiones recientes) */
+  max-height: 80vh !important; /* Altura máxima (ajustable) */
+}
+
+/* Elimina el padding/margin interno si causa scroll */
+.mat-mdc-dialog-container .mdc-dialog__surface {
+  padding: 0 !important;
+}
+
+.custom-dialog-container .mat-mdc-dialog-content {
+  max-height: calc(
+    80vh - 64px
+  ) !important; /* Resta espacio del header/footer */
+  padding: 16px !important;
+}
+
+/* Picklist adaptativo */
+::ng-deep .custom-dialog-container .p-picklist {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+::ng-deep .custom-dialog-container .p-picklist-list-wrapper {
+  flex: 1 1 45%; /* Paneles al 45% del diálogo */
+  min-width: 250px;
+}
+
+//
+.workspace-container {
+  padding: 40px;
+  padding-top: 10px !important;
+
+  .filter-input {
+    width: 100%;
+    max-width: 300px;
+    margin-bottom: 15px;
+  }
+
+  table {
+    width: 100%;
+  }
+
+  @media (max-width: 600px) {
+    padding: 26px;
+    padding-top: 10px !important;
+    .filter-input {
+      max-width: 100%;
+    }
+  }
+}
+
+// sort by
+.sort-icon {
+  font-size: 18px;
+  vertical-align: middle;
+  cursor: pointer;
+  width: 18px;
+  height: 18px;
+  display: inline-block;
+  transition: opacity 0.2s ease;
+}
+
+.sort-icon.hidden {
+  opacity: 0;
+}
+
+.sort-icon.visible {
+  opacity: 1;
+}
+
+.p-listbox {
+  background-color: white !important;
+  color: black !important;
+}
+
+.p-inputtext {
+  background-color: white !important;
+}
+
+.p-listbox-option {
+   color: #334155 !important;
+   background-color: white !important;
+}
+
+.p-listbox .p-listbox-list .p-listbox-option.p-listbox-option-selected {
+  background: white !important;
+  color: #047857 !important;
+}
+
+.p-button-secondary{
+    background: #f1f5f9 !important;
+    border: 1px solid #f1f5f9 !important;
+    color: #475569 !important;
+}
+
+.btn-delete-action {
+  width: 33px !important;
+  height: 33px !important;
+  background: rgba(239, 68, 68, 0.1) !important;
+  color: #ef4444 !important;
+  box-shadow: none !important; 
+  min-width: 0;
+}
+
+.btn-edit-action {
+  width: 33px !important;
+  height: 33px !important;
+  background: rgba(59, 130, 246, 0.1) !important;
+  color: #3b82f6 !important;
+  box-shadow: none !important; 
+  min-width: 0;
+}
+
+
+.btn-link-action {
+  width: 33px !important;
+  height: 33px !important;
+  box-shadow: none !important; 
+  min-width: 0;
+}
+
+.btn-view-action {
+  width: 33px !important;
+  height: 33px !important;
+  box-shadow: none !important; 
+  min-width: 0;
+}
+
+.btn-invite-action {
+  width: 33px !important;
+  height: 33px !important;
+  box-shadow: none !important;
+  min-width: 0;
+}
+
+
+.container-btn-action{
+    display: flex;
+    gap: 5px;
+}
+
+.btn-add{
+  background-color: #374151 !important; 
+  border-radius: 5px !important;
+}
+
+.btn-add:disabled{
+  background-color: #D9DBDF !important; 
+  border-radius: 5px !important;
+}
+
+.filter-and-create-btn {
+    display: flex;
+    justify-content: space-between;
+    
+    @media (max-width: 600px) {
+        flex-direction: column;
+        align-items: stretch;
+
+        button {
+            margin-bottom: 10px;
+            margin-left: 0;
+            width: 100%;
+        }
+
+        input{
+           width: 100%;
+        }
+        
+    }
+}
+
+@media screen and (max-width: 768px) {
+  .p-steps-item-label {
+    display: none !important;
+  }
+
+}
+
+.p-inputtext {
+  color: black !important;
+}
+
+.info-snackbar {
+  white-space: pre-line !important;
+}

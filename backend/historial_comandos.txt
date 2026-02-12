@@ -1,0 +1,50 @@
+                                { "conditionRules", string.Join("|", conditionalFields) }
+                            };
+            foreach (var field in conditionalFields)
+            {
+                parameters.Add(field, field);
+            }
+            using (var f = File.CreateText($"{surveyId}-{OrganizationId}.csv"))
+            {
+                f.WriteLine("Organization,Id,SurveyId,Hash,Date");
+                foreach (var cust in customers)
+                {
+                    context.Organization = new RoarV2.Entities.Organization.OrganizationEntity();
+                    context.Campaign = new CampaignEntity();
+                    context.Survey = new SurveyEntity();
+                    List<BusinessRuleModel> _listBusinessRuleModel = new List<BusinessRuleModel>();
+                    BusinessRuleModel businessRule = new BusinessRuleModel
+                    {
+                        Type = BusinessRuleType.HistoricalCustomerDuplicates,
+                        Enabled = true,
+                        Name = "HistoricalCustomerDuplicatesRule",
+                        Priority = 1,
+                        Parameters = parameters,
+                        Values = new List<string>(),
+                        Field = null,
+                        DiscardReason = null
+                    };
+                    _listBusinessRuleModel.Add(businessRule);
+                    context.Organization.id = OrganizationId;
+                    context.Survey.BusinessRules = _listBusinessRuleModel;
+                    context.Campaign.SurveyId = surveyId;
+                    recordContext.Customer = cust;
+                    var hashesCustomer = GenerateHashesForConditionalFields(recordContext.Customer, context);
+                    foreach (var hash in hashesCustomer)
+                    {
+                        f.WriteLine($"{hash.Organization},{Guid.NewGuid().ToString().ToLower()},{hash.SurveyId},{hash.Hash},{hash.Date!.Value:yyyy-MM-ddTHH:mm:ssZ}");
+                        counthashes++;
+                    }
+                }
+                f.Close();
+            }
+            base.WriteLog($"Hashes: {counthashes} Organization={OrganizationId}, SurveyId={surveyId}");
+        }
+php artisan optimize:clear
+clear
+cls
+history
+cls
+php artisan optimize:clear
+doskey /history
+doskey /history > historial_comandos.txt

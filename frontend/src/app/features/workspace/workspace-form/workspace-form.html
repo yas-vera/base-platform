@@ -1,0 +1,30 @@
+<div class="form-container">
+  <app-modal-header
+    [title]="data ? ('CRUD.EDIT_WORKSPACES' | translate) : ('CRUD.ADD_WORKSPACES' | translate)"></app-modal-header>
+  <form [formGroup]="form" (ngSubmit)="save()">
+
+    <app-custom-input [label]="'CRUD.NAME' | translate" formControlName="name" type="text" [error]="nameErrorMessage"
+      [showErrors]="showNameErrors"></app-custom-input>
+
+    <app-custom-input [label]="'CRUD.SLUG' | translate" formControlName="slug" type="text" [error]="slugErrorMessage"
+      [showErrors]="showSlugErrors"></app-custom-input>
+
+    <div>
+      <div class="custom-container-label">
+        <label class="custom-label">{{ "CRUD.DESCRIPTION" | translate }}</label>
+      </div>
+      <div>
+        <textarea class="input-textArea" formControlName="description" name="" id="" rows="4"></textarea>
+      </div>
+    </div>
+
+    <div mat-dialog-actions>
+      <button mat-button type="button" (click)="cancel()">
+        {{ "CRUD.CANCEL" | translate }}
+      </button>
+      <button mat-button color="primary" type="submit">
+        {{ "CRUD.SAVE" | translate }}
+      </button>
+    </div>
+  </form>
+</div>

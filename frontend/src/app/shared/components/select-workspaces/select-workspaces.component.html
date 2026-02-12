@@ -1,0 +1,19 @@
+<div class="custom-container-label">
+  <label class="custom-label" *ngIf="label">{{ label }}</label>
+</div>
+<mat-form-field appearance="outline" class="full-width my-white-select-bg">
+  <mat-select
+    [(ngModel)]="selectedWorkspaceId"
+    (selectionChange)="onMatSelectionChange($event)"
+    (blur)="onBlur()"
+    [disabled]="disabled"
+  >
+    <mat-option [value]="null">-- Seleccionar --</mat-option>
+    <mat-option *ngFor="let ws of workspaces" [value]="ws.id">
+      {{ ws.name }}
+    </mat-option>
+  </mat-select>
+</mat-form-field>
+<div class="error-message" *ngIf="showError && errorMessage">
+  {{ errorMessage }}
+</div>

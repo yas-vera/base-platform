@@ -1,0 +1,41 @@
+.btn-delete-action {
+  color: red;
+}
+
+.btn-delete-action[disabled] {
+  background-color: #e0e0e0 !important;
+  color: #9e9e9e !important;
+  cursor: not-allowed;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.btn-delete-action[disabled]:hover,
+.btn-delete-action[disabled]:active {
+  background-color: #e0e0e0 !important;
+  color: #9e9e9e !important;
+}
+
+
+.row-highlight {
+  animation: blinkRow 2s ease-in-out 2;
+  animation-fill-mode: forwards;
+}
+
+@keyframes blinkRow {
+  0% {
+    background-color: transparent;
+  }
+  25% {
+    background-color: rgba(200, 200, 200, 0.25);
+  }
+  50% {
+    background-color: transparent;
+  }
+  75% {
+    background-color: rgba(200, 200, 200, 0.25);
+  }
+  100% {
+    background-color: transparent;
+  }
+}

@@ -1,0 +1,22 @@
+.row-highlight {
+  animation: blinkRow 2s ease-in-out 2;
+  animation-fill-mode: forwards;
+}
+
+@keyframes blinkRow {
+  0% {
+    background-color: transparent;
+  }
+  25% {
+    background-color: rgba(200, 200, 200, 0.25);
+  }
+  50% {
+    background-color: transparent;
+  }
+  75% {
+    background-color: rgba(200, 200, 200, 0.25);
+  }
+  100% {
+    background-color: transparent;
+  }
+}

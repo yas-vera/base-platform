@@ -1,0 +1,13 @@
+<div class="search-input-container">
+  <div class="search-label" *ngIf="label">
+    <label *ngIf="label">{{ label }}</label>
+  </div>
+
+  <input
+    [type]="type"
+    [placeholder]="placeholder"
+    (input)="onInputChange($event)"
+    [value]="inputValue"
+    class="search-input"
+  />
+</div>

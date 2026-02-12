@@ -1,0 +1,35 @@
+
+.role-select-container {
+  width: 100%;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.custom-container-label{
+  margin-bottom: 5px;
+}
+.custom-label {
+  font-size: 16px;
+  font-weight: 500;
+   font-family: "Arial";
+  margin-bottom: 5px;
+}
+
+
+
+.input-select-rol {
+  padding: 15px 20px;
+  border: 1px solid lightgray;
+  width: 100%;
+  border-radius: 4px;
+  font-size: 16px;
+}
+
+.error-message {
+  margin-top: -14px !important;
+  color: red !important;
+  font-size: 17px;
+  margin-top: 4px;
+}

@@ -1,0 +1,198 @@
+<div class="workspace-container">
+  <h3>{{ "CRUD.LIST_ROL" | translate }}</h3>
+  <div class="filter-and-create-btn">
+    <app-custom-search-input
+      [placeholder]="'CRUD.SEARCH' | translate"
+      (searchChange)="applyFilter($event)"
+      class="filter-input"
+    ></app-custom-search-input>
+
+    @if (canCreateRoles()) {
+    <button matButton="filled" class="btn-add" (click)="openForm()">
+      <mat-icon>add</mat-icon>
+      {{ "CRUD.ADD_ROLES" | translate }}
+    </button>
+    }
+  </div>
+
+  <div style="overflow-x: auto">
+    <table mat-table [dataSource]="dataSource" matSort class="mat-elevation-z8">
+      <ng-container matColumnDef="id">
+        <th
+          mat-header-cell
+          *matHeaderCellDef
+          (click)="toggleSort('id')"
+          (mouseenter)="hoveredColumn = 'id'"
+          (mouseleave)="hoveredColumn = null"
+        >
+          <div class="d-flex">
+            ID
+            <mat-icon
+              class="sort-icon"
+              [ngClass]="{
+                visible: sortActive === 'id' || hoveredColumn === 'id',
+                hidden: !(sortActive === 'id' || hoveredColumn === 'id')
+              }"
+            >
+              {{
+                sortActive === "id"
+                  ? sortDirection === "asc"
+                    ? "arrow_upward"
+                    : "arrow_downward"
+                  : "arrow_upward"
+              }}
+            </mat-icon>
+          </div>
+        </th>
+        <td mat-cell *matCellDef="let element">{{ element.id }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="workspaces">
+        <th
+          mat-header-cell
+          *matHeaderCellDef
+          (click)="toggleSort('workspaces')"
+          (mouseenter)="hoveredColumn = 'workspaces'"
+          (mouseleave)="hoveredColumn = null"
+        >
+          <div class="d-flex">
+            {{ "CRUD.WORKSPACES" | translate }}
+            <mat-icon
+              class="sort-icon"
+              [ngClass]="{
+                visible:
+                  sortActive === 'workspaces' || hoveredColumn === 'workspaces',
+                hidden: !(
+                  sortActive === 'workspaces' || hoveredColumn === 'workspaces'
+                )
+              }"
+            >
+              {{
+                sortActive === "workspaces"
+                  ? sortDirection === "asc"
+                    ? "arrow_upward"
+                    : "arrow_downward"
+                  : "arrow_upward"
+              }}
+            </mat-icon>
+          </div>
+        </th>
+        <td mat-cell *matCellDef="let element">
+          {{ element.workspace_name || "N/A" }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="name">
+        <th
+          mat-header-cell
+          *matHeaderCellDef
+          (click)="toggleSort('name')"
+          (mouseenter)="hoveredColumn = 'name'"
+          (mouseleave)="hoveredColumn = null"
+        >
+          <div class="d-flex">
+            {{ "CRUD.NAME" | translate }}
+            <mat-icon
+              class="sort-icon"
+              [ngClass]="{
+                visible: sortActive === 'name' || hoveredColumn === 'name',
+                hidden: !(sortActive === 'name' || hoveredColumn === 'name')
+              }"
+            >
+              {{
+                sortActive === "name"
+                  ? sortDirection === "asc"
+                    ? "arrow_upward"
+                    : "arrow_downward"
+                  : "arrow_upward"
+              }}
+            </mat-icon>
+          </div>
+        </th>
+        <td mat-cell *matCellDef="let element">{{ element.name }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="permissions">
+        <th mat-header-cell *matHeaderCellDef>
+          {{ "CRUD.PERMISSIONS" | translate }}
+        </th>
+        <td mat-cell *matCellDef="let row">
+          <ng-container
+            *ngIf="
+              row.permissions.length > (isMobile ? 1 : 3);
+              else showAllPermissions
+            "
+          >
+            <span
+              *ngFor="
+                let permission of row.permissions
+                  | slice : 0 : (isMobile ? 1 : 3);
+                let last = last
+              "
+            >
+              {{ permission }}
+              <span *ngIf="!last">, </span>
+            </span>
+            <button
+              mat-button
+              color="primary"
+              (click)="openPermissionsDialog(row.permissions)"
+            >
+              {{
+                isMobile
+                  ? ("CRUD.MORE" | translate)
+                  : ("CRUD.VIEW_MORE" | translate)
+              }}
+              ({{ row.permissions.length - (isMobile ? 1 : 3) }})
+            </button>
+          </ng-container>
+          <ng-template #showAllPermissions>
+            <span *ngFor="let permission of row.permissions; let last = last">
+              {{ permission }}{{ !last ? ", " : "" }}
+            </span>
+          </ng-template>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef>
+          {{ "CRUD.ACTIONS" | translate }}
+        </th>
+        <td mat-cell *matCellDef="let element">
+          <div class="container-btn-action">
+            @if (canEditRoles()) {
+            <button matMiniFab class="btn-edit-action" (click)="edit(element)">
+              <mat-icon>edit</mat-icon>
+            </button>
+            } @if (canDeleteRoles()) {
+            <button
+              matMiniFab
+              class="btn-delete-action"
+              (click)="delete(element)"
+              [disabled]="element.is_in_use"
+            >
+              <mat-icon>delete</mat-icon>
+            </button>
+            }
+          </div>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr
+        mat-row
+        *matRowDef="let row; columns: displayedColumns"
+        [class.row-highlight]="row.id === highlightedRowId"
+      ></tr>
+    </table>
+  </div>
+
+  <mat-paginator
+    *ngIf="totalItems > 5"
+    [length]="totalItems"
+    [pageSize]="pageSize"
+    [pageSizeOptions]="[5, 10, 25, 50]"
+    (page)="onPageChange($event)"
+  >
+  </mat-paginator>
+</div>

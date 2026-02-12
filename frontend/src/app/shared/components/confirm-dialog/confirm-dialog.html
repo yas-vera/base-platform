@@ -1,0 +1,9 @@
+<div class="dialog-container">
+  <h2>{{ data.title || 'Confirm' }}</h2>
+  <p>{{ data.message }}</p>
+  <div class="dialog-btn">
+    <button mat-button (click)="cancel()">{{ "MESSAGES.CANCEL" | translate }}</button>
+    <button mat-button color="warn" (click)="confirm()">{{ "MESSAGES.YES_DELETE" | translate }}</button>
+  </div>
+</div>
+

@@ -1,0 +1,14 @@
+<div class="dialog-container">
+  <h2>{{ "MESSAGES.DEFAULT_USER_CREATED" | translate }}</h2>
+  <p>{{ "MESSAGES.DEFAULT_USER_CREATED_MSG" | translate }}</p>
+  <ul>
+    <li><strong>{{ "RESET_PASSWORD.LABEL.USER" | translate }}:</strong> {{ data.name }}</li>
+    <li><strong>{{ "RESET_PASSWORD.LABEL.PASSWORD" | translate }}:</strong> {{ data.password }}</li>
+    <li><strong>{{ "RESET_PASSWORD.LABEL.EMAIL" | translate }}:</strong> {{ data.email }}</li>
+    <li><strong>{{ "RESET_PASSWORD.LABEL.ROLE" | translate }}:</strong> {{ data.role }}</li>
+  </ul>
+  <div class="dialog-btn">
+    <button mat-button color="primary" (click)="close()">OK</button>
+  </div>
+</div>
+

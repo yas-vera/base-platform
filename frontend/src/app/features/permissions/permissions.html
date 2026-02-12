@@ -1,0 +1,210 @@
+<div class="workspace-container">
+  <h3>{{ "CRUD.LIST_PERMISSIONS" | translate }}</h3>
+  <div class="filter-and-create-btn">
+    <app-custom-search-input
+      [placeholder]="'CRUD.SEARCH' | translate"
+      (searchChange)="applyFilter($event)"
+      class="filter-input"
+    ></app-custom-search-input>
+  </div>
+
+  <div style="overflow-x: auto">
+    <table mat-table [dataSource]="dataSource" matSort class="mat-elevation-z8">
+      <ng-container matColumnDef="id">
+        <th
+          mat-header-cell
+          *matHeaderCellDef
+          (click)="toggleSort('id')"
+          (mouseenter)="hoveredColumn = 'id'"
+          (mouseleave)="hoveredColumn = null"
+        >
+          <div class="d-flex">
+            ID
+            <mat-icon
+              class="sort-icon"
+              [ngClass]="{
+                visible: sortActive === 'id' || hoveredColumn === 'id',
+                hidden: !(sortActive === 'id' || hoveredColumn === 'id')
+              }"
+            >
+              {{
+                sortActive === "id"
+                  ? sortDirection === "asc"
+                    ? "arrow_upward"
+                    : "arrow_downward"
+                  : "arrow_upward"
+              }}
+            </mat-icon>
+          </div>
+        </th>
+        <td mat-cell *matCellDef="let element">{{ element.id }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="workspaces">
+        <th
+          mat-header-cell
+          *matHeaderCellDef
+          (click)="toggleSort('workspaces')"
+          (mouseenter)="hoveredColumn = 'workspaces'"
+          (mouseleave)="hoveredColumn = null"
+        >
+          <div class="d-flex">
+            {{ "CRUD.WORKSPACES" | translate }}
+            <mat-icon
+              class="sort-icon"
+              [ngClass]="{
+                visible:
+                  sortActive === 'workspaces' || hoveredColumn === 'workspaces',
+                hidden: !(
+                  sortActive === 'workspaces' || hoveredColumn === 'workspaces'
+                )
+              }"
+            >
+              {{
+                sortActive === "workspaces"
+                  ? sortDirection === "asc"
+                    ? "arrow_upward"
+                    : "arrow_downward"
+                  : "arrow_upward"
+              }}
+            </mat-icon>
+          </div>
+        </th>
+        <td mat-cell *matCellDef="let element">{{ element.workspace_name }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="name">
+        <th
+          mat-header-cell
+          *matHeaderCellDef
+          (click)="toggleSort('name')"
+          (mouseenter)="hoveredColumn = 'name'"
+          (mouseleave)="hoveredColumn = null"
+        >
+          <div class="d-flex">
+            {{ "CRUD.NAME" | translate }}
+            <mat-icon
+              class="sort-icon"
+              [ngClass]="{
+                visible: sortActive === 'name' || hoveredColumn === 'name',
+                hidden: !(sortActive === 'name' || hoveredColumn === 'name')
+              }"
+            >
+              {{
+                sortActive === "name"
+                  ? sortDirection === "asc"
+                    ? "arrow_upward"
+                    : "arrow_downward"
+                  : "arrow_upward"
+              }}
+            </mat-icon>
+          </div>
+        </th>
+        <td mat-cell *matCellDef="let element">{{ element.name }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="created_at">
+        <th
+          mat-header-cell
+          *matHeaderCellDef
+          (click)="toggleSort('created_at')"
+          (mouseenter)="hoveredColumn = 'created_at'"
+          (mouseleave)="hoveredColumn = null"
+        >
+          <div class="d-flex">
+            {{ "CRUD.CREATE_AT" | translate }}
+            <mat-icon
+              class="sort-icon"
+              [ngClass]="{
+                visible:
+                  sortActive === 'created_at' || hoveredColumn === 'created_at',
+                hidden: !(
+                  sortActive === 'created_at' || hoveredColumn === 'created_at'
+                )
+              }"
+            >
+              {{
+                sortActive === "created_at"
+                  ? sortDirection === "asc"
+                    ? "arrow_upward"
+                    : "arrow_downward"
+                  : "arrow_upward"
+              }}
+            </mat-icon>
+          </div>
+        </th>
+        <td mat-cell *matCellDef="let element">
+          {{ element.created_at | date : "dd/MM/yyyy HH:mm" }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="updated_at">
+        <th
+          mat-header-cell
+          *matHeaderCellDef
+          (click)="toggleSort('updated_at')"
+          (mouseenter)="hoveredColumn = 'updated_at'"
+          (mouseleave)="hoveredColumn = null"
+        >
+          <div class="d-flex">
+            {{ "CRUD.UPDATE_AT" | translate }}
+            <mat-icon
+              class="sort-icon"
+              [ngClass]="{
+                visible:
+                  sortActive === 'updated_at' || hoveredColumn === 'updated_at',
+                hidden: !(
+                  sortActive === 'updated_at' || hoveredColumn === 'updated_at'
+                )
+              }"
+            >
+              {{
+                sortActive === "updated_at"
+                  ? sortDirection === "asc"
+                    ? "arrow_upward"
+                    : "arrow_downward"
+                  : "arrow_upward"
+              }}
+            </mat-icon>
+          </div>
+        </th>
+        <td mat-cell *matCellDef="let element">
+          {{ element.updated_at | date : "dd/MM/yyyy HH:mm" }}
+        </td>
+      </ng-container>
+
+      <!-- <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef>
+          {{ "CRUD.ACTIONS" | translate }}
+        </th>
+        <td mat-cell *matCellDef="let element">
+          <div class="container-btn-action">
+            <button matMiniFab class="btn-edit-action" (click)="edit(element)">
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button
+              matMiniFab
+              class="btn-delete-action"
+              (click)="delete(element)"
+              [disabled]="element.is_in_use"
+            >
+              <mat-icon>delete</mat-icon>
+            </button>
+          </div>
+        </td>
+      </ng-container> -->
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+    </table>
+  </div>
+
+  <mat-paginator
+    *ngIf="totalItems > 5"
+    [length]="totalItems"
+    [pageSize]="pageSize"
+    [pageSizeOptions]="[5, 10, 25, 50]"
+    (page)="onPageChange($event)"
+  >
+  </mat-paginator>
+</div>

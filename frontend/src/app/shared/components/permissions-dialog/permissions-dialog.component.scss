@@ -1,0 +1,15 @@
+.permission-chips-container {
+  display: flex;
+  flex-wrap: wrap; /* Permite que los chips salten de línea si no caben */
+  gap: 8px; /* Espacio entre los chips */
+  padding: 16px 0; /* Un poco de padding arriba y abajo */
+}
+
+/* Estilos opcionales para los chips individuales si quieres personalizarlos */
+mat-chip {
+  // background-color: var(--mdc-sys-color-primary-container); // Ejemplo de color de fondo
+  // color: var(--mdc-sys-color-on-primary-container); // Ejemplo de color de texto
+  font-size: 0.9em;
+  padding: 6px 12px;
+  border-radius: 20px; // Bordes redondeados
+}

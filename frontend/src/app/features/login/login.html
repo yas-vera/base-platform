@@ -1,0 +1,102 @@
+<div class="login-container">
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+    <div class="container-logo">
+      <img class="img-logo" src="images/AVANTI-AVI.png" alt="" />
+    </div>
+
+    @if (loginStep === 'email') {
+    <app-custom-input
+      [label]="'LOGIN.EMAIL_LABEL' | translate"
+      type="email"
+      formControlName="email"
+      (keydown.enter)="$event.preventDefault(); checkEmailContext()"
+      [error]="
+        loginForm.get('email')?.touched && loginForm.get('email')?.invalid
+          ? ('VALIDATION.INVALID_EMAIL' | translate)
+          : ''
+      "
+      [showErrors]="
+        !!(loginForm.get('email')?.touched && loginForm.get('email')?.invalid)
+      "
+    ></app-custom-input>
+
+    <div class="container-button-login">
+      <button type="button" (click)="checkEmailContext()" class="button-login">
+        {{ "CRUD.NEXT" | translate }}
+      </button>
+    </div>
+    <div class="forgot-password">
+      <a (click)="goToForgotPassword()">{{
+        "LOGIN.FORGOT_PASSWORD" | translate
+      }}</a>
+    </div>
+    } @if (loginStep === 'workspace') {
+    <div class="workspace-selection-area">
+      <p class="instruction-text">
+        {{ "MESSAGES.SELECT_WORKSPACE_MSG" | translate }}
+      </p>
+
+      <div class="workspace-list">
+        @for (ws of workspaces; track ws.id) {
+        <button
+          type="button"
+          class="workspace-option-button"
+          (click)="selectWorkspace(ws)"
+        >
+          <mat-icon>business</mat-icon>
+          <span>{{ ws.name }}</span>
+        </button>
+        }
+      </div>
+
+      <div class="back-link">
+        <a (click)="resetFlow()">{{ "CRUD.BACK" | translate }}</a>
+      </div>
+    </div>
+    } @if (loginStep === 'password') { @if (workspaces.length > 1) {
+    <div class="selected-context-info">
+      <span
+        >{{ "CRUD.ENTERING_TO" | translate }}:
+        <strong>{{ selectedWorkspaceName }}</strong></span
+      >
+      <button
+        type="button"
+        mat-icon-button
+        (click)="resetFlow()"
+        class="edit-context-btn"
+      >
+        <mat-icon>edit</mat-icon>
+      </button>
+    </div>
+    }
+
+    <app-custom-input
+      [label]="'LOGIN.PASSWORD' | translate"
+      type="password"
+      formControlName="password"
+      [showTogglePassword]="true"
+      [error]="
+        loginForm.get('password')?.touched && loginForm.get('password')?.invalid
+          ? ('VALIDATION.PASSWORD_REQUIRED' | translate)
+          : ''
+      "
+      [showErrors]="
+        !!(
+          loginForm.get('password')?.touched &&
+          loginForm.get('password')?.invalid
+        )
+      "
+    ></app-custom-input>
+
+    <div class="container-button-login">
+      <button type="submit" class="button-login" [disabled]="loginForm.invalid">
+        LOG IN
+      </button>
+    </div>
+    }
+
+    <div class="app-version">
+      {{ "LOGIN.VERSION" | translate }} {{ version }}
+    </div>
+  </form>
+</div>

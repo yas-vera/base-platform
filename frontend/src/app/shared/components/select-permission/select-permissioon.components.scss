@@ -1,0 +1,47 @@
+.role-select-container {
+  width: 100%;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.custom-container-label {
+  margin-bottom: 15px;
+  margin-left: 0px;
+}
+.custom-label {
+  font-size: 16px;
+  font-weight: 500;
+  font-family: "Arial";
+  margin-bottom: 5px;
+}
+
+.input-select-rol {
+  padding: 15px 20px;
+  border: 1px solid lightgray;
+  width: 100%;
+  border-radius: 4px;
+  font-size: 16px;
+}
+
+.error-message {
+  margin-top: 14px !important;
+  color: red !important;
+  font-size: 17px;
+  margin-top: 4px;
+}
+
+// 
+
+::ng-deep .p-picklist .p-listbox {
+    min-width: 150px !important; 
+    min-width: unset !important; 
+}
+
+
+::ng-deep .p-picklist .p-picklist-list-wrapper {
+    margin: 0 1rem !important; 
+}
+
+

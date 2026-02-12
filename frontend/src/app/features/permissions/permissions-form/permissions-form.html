@@ -1,0 +1,30 @@
+<div class="form-container">
+<app-modal-header [title]="data ? ('CRUD.EDIT_PERMISSIONS' | translate) : ('CRUD.ADD_PERMISSIONS' | translate)"></app-modal-header>
+  <form [formGroup]="form" (ngSubmit)="save()" class="container-form-rol">
+    <app-select-workspaces
+      *ngIf="isSuperAdmin"
+      [label]="'CRUD.WORKSPACES' | translate"
+      formControlName="workspace_id"
+      [showError]="showWorkspacesErrors"
+      [errorMessage]="workspacesErrorMessage"
+    >
+    </app-select-workspaces>
+
+    <app-custom-input
+      [label]="'CRUD.PERMISSIONS_NAME' | translate"
+      formControlName="name"
+      type="text"
+      [error]="nameErrorMessage"
+      [showErrors]="showNameErrors"
+    ></app-custom-input>
+
+    <div mat-dialog-actions>
+      <button mat-button type="button" (click)="cancel()">
+        {{ "CRUD.CANCEL" | translate }}
+      </button>
+      <button mat-button color="primary" type="submit">
+        {{ "CRUD.SAVE" | translate }}
+      </button>
+    </div>
+  </form>
+</div>

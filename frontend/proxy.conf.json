@@ -1,0 +1,9 @@
+{
+  "/api": {
+    "target": "https://virtualinterviewer.ddns.net",
+    "secure": false,
+    "changeOrigin": true,
+    "pathRewrite": { "^/api": "/api/v1" },
+    "logLevel": "debug"
+  }
+}

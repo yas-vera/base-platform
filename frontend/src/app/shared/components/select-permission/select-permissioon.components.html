@@ -1,0 +1,40 @@
+<div class="custom-container-label">
+  <label class="custom-label" *ngIf="label">{{ label }}</label>
+</div>
+
+<div class="picklist-wrapper">
+  <p-pickList
+    [source]="availablePermissions"
+    [target]="selectedPermissions"
+    sourceHeader="{{ 'CRUD.AVAILABLE_PERMITS' | translate }}"
+    targetHeader="{{ 'CRUD.ASSIGNED_PERMISSIONS' | translate }}"
+    [showSourceFilter]="true"
+    [showTargetFilter]="true"
+    sourceFilterPlaceholder="{{ 'CRUD.SEARCH_AVAILABLE' | translate }}"
+    targetFilterPlaceholder="{{ 'CRUD.SEARCH_SELECTED' | translate }}"
+    filterBy="name"
+    [disabled]="disabled"
+    (onMoveToTarget)="handleMoveToTarget($event)"
+    [responsive]="true"
+    (onMoveToSource)="handleMoveToSource($event)"
+    :showSourceControls="false"
+    :showTargetControls="false"
+    [disabled]="disabled || isLoadingPermissions"
+  >
+    <ng-template let-permission pTemplate="item">
+      <div class="permission-item" (dblclick)="moveItemToTarget(permission)">
+        {{ permission.name }}
+      </div>
+    </ng-template>
+
+    <ng-template let-permission pTemplate="targetItem">
+      <div class="permission-item" (dblclick)="moveItemToSource(permission)">
+        {{ permission.name }}
+      </div>
+    </ng-template>
+  </p-pickList>
+</div>
+
+<div class="error-message" *ngIf="showError && errorMessage">
+  {{ errorMessage }}
+</div>

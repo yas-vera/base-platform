@@ -1,0 +1,37 @@
+<div class="custom-input" [class.invalid]="hasError">
+  <div class="custom-container-label">
+    <label class="custom-label" *ngIf="label">{{ label }}</label>
+  </div>
+ <div class="input-wrapper">
+   <textarea
+      *ngIf="type === 'textArea'"
+      [placeholder]="placeholder"
+      [disabled]="disabled"
+      [rows]="rows"
+      [name]="name"
+      (blur)="onBlur()"
+      (input)="onInput($event)"
+    >{{ value }}</textarea>
+  <input
+    *ngIf="type !== 'textArea'"
+    [type]="showTogglePassword ? (showPassword ? 'text' : 'password') : type"
+    [value]="value"   
+    [placeholder]="placeholder"
+    (blur)="onBlur()"
+    (input)="onInput($event)"
+    [disabled]="disabled"
+    [name]="name"
+  />
+   <button
+      *ngIf="showTogglePassword"
+      type="button"
+      class="toggle-password-btn"
+      (click)="togglePasswordVisibility()"
+    >
+      <mat-icon>{{ showPassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+    </button>
+  </div>
+  <div class="error error-message" *ngIf="showErrors && error">
+    {{ error }}
+  </div>
+</div>

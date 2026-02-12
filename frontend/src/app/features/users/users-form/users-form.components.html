@@ -1,0 +1,62 @@
+<div class="form-container">
+<app-modal-header [title]="data ? ('CRUD.EDIT_USER' | translate) : ('CRUD.ADD_USER' | translate)"></app-modal-header>
+  <form [formGroup]="form" (ngSubmit)="save()" class="container-form-rol">
+
+    <app-select-workspaces
+      *ngIf="isSuperAdmin"
+      [label]="'CRUD.WORKSPACES' | translate"
+      formControlName="workspace_id"
+      [showError]="showWorkspacesErrors"
+      [errorMessage]="workspacesErrorMessage"
+    >
+    </app-select-workspaces>
+
+    <app-custom-input
+      [label]="'CRUD.NAME' | translate"
+      formControlName="name"
+      type="text"
+      [error]="nameErrorMessage"
+      [showErrors]="showNameErrors"
+    ></app-custom-input>
+
+    <app-custom-input
+      *ngIf="!data"
+      [label]="'CRUD.PASSWORD' | translate"
+      formControlName="password"
+      [showTogglePassword]="true"
+      type="password"
+      [error]="passwordErrorMessage"
+      [showErrors]="showPasswordErrors"
+    ></app-custom-input>
+
+    <app-custom-input
+      [label]="'CRUD.EMAIL' | translate"
+      formControlName="email"
+      type="text"
+      [error]="emailErrorMessage"
+      [showErrors]="showEmailErrors"
+    ></app-custom-input>
+
+    <app-select-roles
+      [label]="'CRUD.ROL' | translate"
+      formControlName="roles"
+      [isSuperAdminContext]="currentUserIsSuperAdmin" 
+      [selectedWorkspaceId]="selectedWorkspaceIdForChild"
+      [isEditMode]="isEditMode"
+      [showError]="showRolesErrors"
+      [errorMessage]="rolesErrorMessage"
+    >
+    </app-select-roles>
+
+    
+
+    <div mat-dialog-actions>
+      <button mat-button type="button" (click)="cancel()">
+        {{ "CRUD.CANCEL" | translate }}
+      </button>
+      <button mat-button color="primary" type="submit">
+        {{ "CRUD.SAVE" | translate }}
+      </button>
+    </div>
+  </form>
+</div>

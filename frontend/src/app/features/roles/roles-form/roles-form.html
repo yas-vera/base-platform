@@ -1,0 +1,55 @@
+<div class="form-container">
+<app-modal-header [title]="data ? ('CRUD.EDIT_ROLE' | translate) : ('CRUD.ADD_ROLE' | translate)"></app-modal-header>
+  <form [formGroup]="form" (ngSubmit)="save()" class="container-form-rol">
+    <div class="container-input-line">
+      <app-select-workspaces
+        *ngIf="isSuperAdmin"
+        [label]="'CRUD.WORKSPACES' | translate"
+        formControlName="workspace_id"
+        [showError]="showWorkspacesErrors"
+        [errorMessage]="workspacesErrorMessage"
+      >
+      </app-select-workspaces>
+
+      <!-- <app-select-roles
+        [label]="'CRUD.ROL_NAME' | translate"
+        formControlName="name"
+        [showError]="showNameErrors"
+        [errorMessage]="nameErrorMessage"
+        [useStaticOptions]="true"
+        [staticOptions]="roleNameOptions"
+      >
+      </app-select-roles> -->
+
+      <app-custom-input
+         [label]="'CRUD.ROL_NAME' | translate"
+        formControlName="name"
+        type="text"
+        [error]="nameErrorMessage"
+        [showErrors]="showNameErrors"
+      ></app-custom-input>
+
+
+
+    </div>
+
+    <app-select-permission
+      [label]="'CRUD.PERMISSIONS' | translate"
+      formControlName="permissions"
+      [showError]="showPermissionsErrors"
+      [errorMessage]="permissionsErrorMessage"
+      [isSuperAdminContext]="currentUserIsSuperAdmin" 
+      [selectedWorkspaceId]="selectedWorkspaceIdForChild"
+    >
+    </app-select-permission>
+
+    <div mat-dialog-actions>
+      <button mat-button type="button" (click)="cancel()">
+        {{ "CRUD.CANCEL" | translate }}
+      </button>
+      <button mat-button color="primary" type="submit">
+        {{ "CRUD.SAVE" | translate }}
+      </button>
+    </div>
+  </form>
+</div>
